@@ -135,7 +135,7 @@ async function fetchMessages() {
 async function openMessage(id) {
   if (!inbox || !id) return;
   try {
-    const m = await api(`/messages/${encodeURIComponent(id)}?token=${encodeURIComponent(inbox.token)}`);
+    const m = await api(`/message?id=${encodeURIComponent(id)}&token=${encodeURIComponent(inbox.token)}`);
     $("viewer").classList.remove("hidden");
     $("viewSubject").textContent = m.subject || "(no subject)";
     $("viewFrom").textContent = m.from || m.sender || "unknown";
