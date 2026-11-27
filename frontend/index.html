@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CloudTemp Mail — free temporary email addresses, powered by TempMail Cloud. Receive signups, OTPs and verification emails without sharing your real inbox." />
+  <title>CloudTemp Mail — Free Temporary Email</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">✉️</span>
+      <div>
+        <h1>CloudTemp Mail</h1>
+        <p class="tagline">Free temporary email — receive-only, no signup</p>
+      </div>
+    </div>
+    <span class="badge">Powered by TempMail Cloud</span>
+  </header>
+
+  <main class="container">
+    <section class="card inbox-card">
+      <h2>Your temporary inbox</h2>
+
+      <div class="address-row">
+        <input id="address" type="text" readonly aria-label="Your temporary email address" placeholder="Creating your inbox…" />
+        <button id="copyBtn" class="btn primary" type="button">Copy</button>
+      </div>
+
+      <div class="controls">
+        <label class="field">
+          Domain
+          <select id="domainSelect" aria-label="Domain"></select>
+        </label>
+        <button id="refreshBtn" class="btn" type="button">↻ Refresh</button>
+        <button id="newBtn" class="btn" type="button">＋ New address</button>
+        <button id="deleteBtn" class="btn danger" type="button">Delete</button>
+      </div>
+
+      <details class="custom">
+        <summary>Custom address (optional)</summary>
+        <div class="custom-grid">
+          <label class="field">
+            Name
+            <input id="customName" type="text" placeholder="e.g. alex-2026" autocomplete="off" />
+          </label>
+          <label class="field">
+            Password
+            <input id="customPassword" type="password" placeholder="12+ chars, A-Z, a-z, 0-9, symbol" autocomplete="new-password" />
+          </label>
+          <button id="customBtn" class="btn primary" type="button">Create custom inbox</button>
+        </div>
+        <p class="hint">Save the address and password — they reopen this inbox later. The password needs at least 12 characters with an upper-case letter, a lower-case letter, a number and a special character.</p>
+      </details>
+
+      <p id="status" class="status" role="status">Creating your inbox…</p>
+      <p id="expiry" class="expiry"></p>
+    </section>
+
+    <section class="card">
+      <div class="msg-head">
+        <h2>Inbox <span id="msgCount" class="count">0</span></h2>
+        <span class="auto">Auto-refreshes every 10s</span>
+      </div>
+      <p id="emptyState" class="empty">No messages yet. Use the address above for a signup or verification, then wait — new mail appears here automatically.</p>
+      <ul id="msgList" class="msg-list"></ul>
+    </section>
+
+    <section id="viewer" class="card hidden">
+      <div class="msg-head">
+        <div>
+          <h2 id="viewSubject">(no subject)</h2>
+          <p class="meta"><span id="viewFrom"></span> · <span id="viewDate"></span></p>
+        </div>
+        <button id="closeViewer" class="btn" type="button">Close</button>
+      </div>
+      <div id="otpBox" class="otp-box hidden">
+        <span>Verification code: <strong id="otpCode"></strong></span>
+        <button id="copyOtpBtn" class="btn primary" type="button">Copy code</button>
+      </div>
+      <div id="viewBody" class="view-body"></div>
+    </section>
+
+    <section class="card about">
+      <h2>How it works</h2>
+      <ol>
+        <li>Copy your temporary address and paste it into any signup or verification form.</li>
+        <li>Messages arrive here automatically — no need to share your real email.</li>
+        <li>Save the address and password if you want to reopen this inbox later.</li>
+      </ol>
+      <p class="fineprint">Receive-only: this inbox cannot send or reply to mail. Mailboxes are provided by TempMail Cloud; messages are fetched through this site's own server-side proxy and are never stored here. Use a permanent email address for banking, purchases and accounts you may need to recover.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>CloudTemp Mail — Powered by TempMail Cloud · Temporary email, free forever</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
